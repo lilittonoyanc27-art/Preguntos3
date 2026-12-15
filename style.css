@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Fraunces", "Noto Sans Armenian", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Armenian", system-ui, -apple-system, sans-serif;
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth reveal animation for click-to-translate panels */
+.translation-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 180ms var(--ease-settle),
+    opacity 160ms var(--ease-settle);
+}
+
+.translation-panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.translation-panel > div {
+  overflow: hidden;
+}
+
+/* Dialogue line interactive state */
+.dialogue-line {
+  transition: background-color 150ms var(--ease-settle), border-color 150ms var(--ease-settle);
+}
+
+.dialogue-line:focus-visible,
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 2px;
+}
+
+.dialogue-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Flashcard subtle scale settle */
+.flashcard-surface {
+  transition: transform 180ms var(--ease-settle), border-color 180ms var(--ease-settle), background-color 180ms var(--ease-settle);
+}
+
+.flashcard-surface:active {
+  transform: scale(0.992);
+}
+
+/* Subtle custom scrollbars for sidebar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #fdba74 transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: #fdba74;
+  border-radius: 3px;
+}
+
+/* Mobile sidebar drawer */
+.drawer-backdrop {
+  transition: opacity 180ms var(--ease-settle);
+}
+
+.drawer-panel {
+  transition: transform 200ms var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translation-panel,
+  .dialogue-line,
+  .flashcard-surface,
+  .drawer-backdrop,
+  .drawer-panel {
+    transition: none;
+  }
+}
